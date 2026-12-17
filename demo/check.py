@@ -53,19 +53,12 @@ print("Ada signs in and comes back to the page: OK")
 
 assert "Authorization: Bearer ey" in page.text
 assert "doorman" not in "".join(re.findall(r"Cookie: .*", page.text))
-assert not any(
-    cookie.value.startswith("ey") for cookie in cookies if "doorman" in cookie.name
-)
+assert not any(cookie.value.startswith("ey") for cookie in cookies if "doorman" in cookie.name)
 print("The application receives a token, the browser only a cookie: OK")
 
-assert (
-    browser.post(GATEWAY, headers={"origin": "https://attacker.test"}).status_code
-    == 403
-)
+assert browser.post(GATEWAY, headers={"origin": "https://attacker.test"}).status_code == 403
 print("Another website cannot act for Ada: OK")
 
-browser.post(
-    f"{GATEWAY}/_doorman/sign-out", headers={"origin": GATEWAY}, follow_redirects=False
-)
+browser.post(f"{GATEWAY}/_doorman/sign-out", headers={"origin": GATEWAY}, follow_redirects=False)
 assert browser.get(f"{GATEWAY}/data", headers={"accept": "*/*"}).status_code == 401
 print("Sign out: OK")

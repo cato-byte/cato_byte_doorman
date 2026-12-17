@@ -1,0 +1,306 @@
+/* Night blue and brass, as a front door. */
+:root {
+  --night: #1d2b3a;
+  --brass: #d9a441;
+  --page: #f7f5f0;
+  --card: #ffffff;
+  --line: #ddd8cc;
+  --text: #1d2b3a;
+  --quiet: #5e6a76;
+  --good: #1f7a4d;
+  --bad: #a8321f;
+  font-family: "Segoe UI", "DejaVu Sans", system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--page);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+h1,
+h2,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+h2 {
+  font-size: 1.5rem;
+}
+small {
+  color: var(--quiet);
+}
+[role="alert"] {
+  color: var(--bad);
+  white-space: pre-line;
+}
+:focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 2px;
+}
+
+/* Layout */
+.layout {
+  display: grid;
+  grid-template-columns: 17rem 1fr;
+  min-height: 100vh;
+}
+aside {
+  background: var(--night);
+  color: white;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+aside h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.375rem;
+}
+aside a {
+  color: var(--brass);
+}
+aside ol {
+  list-style: none;
+}
+main {
+  padding: 2.5rem;
+  max-width: 60rem;
+}
+section,
+main > form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.step {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: white;
+  background: none;
+  border: none;
+  border-left: 4px solid transparent;
+  border-radius: 0 8px 8px 0;
+  padding: 0.625rem 0.875rem;
+}
+.step small {
+  display: block;
+  color: #b9c3cd;
+}
+.step[aria-current] {
+  background: #2a3b4d;
+  border-color: var(--brass);
+}
+
+/* Controls */
+button {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button.primary {
+  background: var(--night);
+  border-color: var(--night);
+  color: white;
+  font-weight: 600;
+}
+button.danger {
+  background: var(--bad);
+  border-color: var(--bad);
+  color: white;
+  font-weight: 600;
+}
+label {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+  font-weight: 600;
+}
+label small {
+  font-weight: 400;
+}
+input,
+select,
+textarea {
+  font: inherit;
+  font-weight: 400;
+  color: var(--text);
+  background: white;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  width: 100%;
+}
+textarea {
+  font-family: ui-monospace, "DejaVu Sans Mono", monospace;
+  font-size: 0.875rem;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+.wide {
+  grid-column: 1 / -1;
+}
+.clouds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+.clouds legend {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.cloud {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.75rem 1.25rem;
+  cursor: pointer;
+}
+.cloud:has(:checked) {
+  border-color: var(--brass);
+  box-shadow: inset 0 0 0 1px var(--brass);
+}
+.cloud input {
+  width: auto;
+  accent-color: var(--night);
+}
+.note {
+  border-left: 4px solid var(--brass);
+  background: var(--card);
+  padding: 0.625rem 1rem;
+}
+.note.good {
+  border-color: var(--good);
+}
+
+/* Files, plan and checks */
+details {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+summary {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+}
+summary span {
+  float: right;
+  color: var(--quiet);
+}
+pre {
+  margin: 0;
+  padding: 1rem;
+  max-height: 28rem;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+  font-size: 0.8125rem;
+}
+.log {
+  background: var(--night);
+  color: #e6ebf0;
+  border-radius: 0 0 8px 8px;
+}
+details ul {
+  list-style: none;
+  padding: 0 1rem 1rem;
+  overflow-wrap: anywhere;
+}
+.action {
+  display: inline-block;
+  min-width: 4.5rem;
+  color: var(--good);
+  font-size: 0.875rem;
+}
+.action.delete,
+.action.replace {
+  color: var(--bad);
+}
+.counts {
+  display: flex;
+  gap: 0.75rem;
+}
+.counts div {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.5rem 1.25rem;
+}
+.counts dd {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+.counts .danger {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+.confirmation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+}
+.confirmation label span {
+  font-weight: 400;
+}
+.checks {
+  list-style: none;
+  width: 100%;
+  display: grid;
+  gap: 0.5rem;
+}
+.checks li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--good);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+.checks .good span {
+  color: var(--good);
+}
+.checks .bad {
+  border-left-color: var(--bad);
+}
+.checks .bad span {
+  color: var(--bad);
+}
+
+@media (max-width: 48rem) {
+  .layout {
+    display: block;
+  }
+  main {
+    padding: 1.5rem 1rem;
+  }
+}

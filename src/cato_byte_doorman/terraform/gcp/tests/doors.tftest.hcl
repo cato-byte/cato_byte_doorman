@@ -1,7 +1,12 @@
 # Checks the doors on the plan, without a cloud account: terraform test
 
 mock_provider "google" {}
-mock_provider "google-beta" {}
+mock_provider "google-beta" {
+  override_during = plan
+  mock_resource "google_project_service_identity" {
+    defaults = { member = "serviceAccount:iap" }
+  }
+}
 
 variables {
   name              = "search"
@@ -22,8 +27,8 @@ run "everybody_passes_through_the_proxy" {
     error_message = "Identity-Aware Proxy must protect the service."
   }
   assert {
-    condition     = google_cloud_run_v2_service_iam_member.iap.member != "allUsers"
-    error_message = "Anonymous callers must be refused."
+    condition     = google_cloud_run_v2_service_iam_member.iap.member == "serviceAccount:iap"
+    error_message = "Only the proxy can call the service."
   }
   assert {
     condition     = length(google_iap_web_cloud_run_service_iam_member.person) == 2

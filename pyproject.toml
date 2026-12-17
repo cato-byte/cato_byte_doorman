@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cato-byte-doorman"
+dynamic = ["version"]
+description = "Put a web application behind a sign-in and a private network, on Azure, AWS or Google Cloud."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "cato-byte" }]
+dependencies = [
+    "fastapi>=0.115",  # local interface
+    "uvicorn>=0.32",   # its web server
+    "httpx>=0.27",     # checks the doors
+    "pydantic>=2.9",   # checks the settings
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "build>=1.2"]
+
+[project.scripts]
+doorman = "cato_byte_doorman.__main__:main"
+
+[tool.hatch.version]
+path = "src/cato_byte_doorman/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cato_byte_doorman"]
+artifacts = ["src/cato_byte_doorman/web"]  # built from web/
+exclude = ["src/cato_byte_doorman/terraform/*/tests", "**/.terraform*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
