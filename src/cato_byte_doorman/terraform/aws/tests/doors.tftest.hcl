@@ -1,6 +1,5 @@
 # Checks the doors on the plan, without a cloud account: terraform test
 
-mock_provider "random" {}
 mock_provider "aws" {
   mock_data "aws_availability_zones" {
     defaults = { names = ["eu-west-3a", "eu-west-3b", "eu-west-3c"] }
