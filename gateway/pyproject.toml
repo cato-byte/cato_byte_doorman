@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "doorman-gateway"
+version = "0.1.0"
+description = "A sign-in gateway (Backend-for-Frontend) for web applications."
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "cato-byte" }]
+dependencies = [
+    "starlette>=0.41",         # web framework
+    "uvicorn>=0.32",           # web server
+    "httpx>=0.27",             # calls the application and the identity provider
+    "pyjwt[crypto]>=2.9",      # checks the tokens
+    "pydantic-settings>=2.6",  # configuration
+    "azure-identity>=1.19",    # signs in without a secret on Azure
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

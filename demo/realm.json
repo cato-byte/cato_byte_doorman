@@ -1,0 +1,38 @@
+{
+  "realm": "demo",
+  "enabled": true,
+  "sslRequired": "none",
+  "roles": { "realm": [{ "name": "reader" }, { "name": "administrator" }] },
+  "clients": [
+    {
+      "clientId": "doorman",
+      "secret": "only-for-this-demo",
+      "standardFlowEnabled": true,
+      "redirectUris": ["http://localhost:8000/_doorman/callback"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:8000/"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "ada",
+      "enabled": true,
+      "email": "ada@example.com",
+      "firstName": "Ada",
+      "lastName": "Lovelace",
+      "credentials": [{ "type": "password", "value": "ada" }],
+      "realmRoles": ["administrator"]
+    },
+    {
+      "username": "bob",
+      "enabled": true,
+      "email": "bob@example.com",
+      "firstName": "Bob",
+      "lastName": "Martin",
+      "credentials": [{ "type": "password", "value": "bob" }],
+      "realmRoles": ["reader"]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+# The gateway on your computer, without any cloud account:
+#
+#   docker compose -f demo/compose.yaml up --build
+#
+# Open http://localhost:8000 and sign in as ada or bob. Their password is their name. The page shows
+# what the application receives: look for the Authorization header, which the browser never sees.
+
+services:
+  gateway:
+    build: ../gateway
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      GATEWAY_PUBLIC_URL: http://localhost:8000
+      GATEWAY_APP_URL: http://application
+      GATEWAY_ISSUER: http://keycloak.localhost:8081/realms/demo
+      GATEWAY_CLIENT_ID: doorman
+      GATEWAY_CLIENT_SECRET: only-for-this-demo
+
+  # It has no published port: only the gateway can reach it.
+  application:
+    image: traefik/whoami
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4
+    command: start-dev --import-realm
+    ports: ["127.0.0.1:8081:8081"]
+    environment:
+      KC_HTTP_PORT: 8081
+      KC_HOSTNAME: http://keycloak.localhost:8081
+    volumes: ["./realm.json:/opt/keycloak/data/import/realm.json:ro"]
+    networks:
+      default:
+        aliases: [keycloak.localhost]  # the same address for the browser and for the gateway
