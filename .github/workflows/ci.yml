@@ -28,3 +28,25 @@ jobs:
       - run: python demo/check.py
       - if: failure()
         run: docker compose -f demo/compose.yaml logs
+
+  terraform:
+    name: Terraform (${{ matrix.cloud }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        cloud: [azure]
+    defaults:
+      run:
+        working-directory: src/cato_byte_doorman/terraform/${{ matrix.cloud }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.14.5"
+          terraform_wrapper: false
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false
+      - run: terraform validate
+      - run: terraform test
