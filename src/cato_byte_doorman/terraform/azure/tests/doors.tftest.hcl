@@ -4,7 +4,13 @@ mock_provider "azurerm" {}
 mock_provider "random" {}
 mock_provider "azuread" {
   mock_data "azuread_client_config" {
-    defaults = { tenant_id = "11111111-1111-1111-1111-111111111111" }
+    defaults = {
+      tenant_id = "11111111-1111-1111-1111-111111111111"
+      object_id = "22222222-2222-2222-2222-222222222222"
+    }
+  }
+  mock_data "azuread_user" {
+    defaults = { object_id = "33333333-3333-3333-3333-333333333333" }
   }
 }
 

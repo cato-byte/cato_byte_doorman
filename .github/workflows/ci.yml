@@ -36,7 +36,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        cloud: [azure]
+        cloud: [azure, aws, gcp]
     defaults:
       run:
         working-directory: src/cato_byte_doorman/terraform/${{ matrix.cloud }}

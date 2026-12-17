@@ -129,6 +129,7 @@ class Provider:
         parameters = {
             "client_id": self.config.client_id,
             "post_logout_redirect_uri": f"{self.config.public_url}/",
+            "logout_uri": f"{self.config.public_url}/",  # the name that Cognito expects
         }
         if "id_token" in tokens:
             parameters["id_token_hint"] = tokens["id_token"]
