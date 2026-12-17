@@ -1,0 +1,65 @@
+name: Release
+
+# Pushing a tag such as v0.1.0 tests everything, publishes the image of the gateway, then the release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+  TAG: ${{ github.ref_name }}
+  IMAGE: ghcr.io/${{ github.repository_owner }}/doorman-gateway
+
+jobs:
+  tests:
+    uses: ./.github/workflows/ci.yml
+
+  gateway:
+    name: Gateway image
+    needs: tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v5
+      - run: echo "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+      # This label links the image to the repository.
+      - run: >-
+          docker build --tag "$IMAGE:$TAG"
+          --label "org.opencontainers.image.source=https://github.com/$GH_REPO" gateway
+      - run: docker push "$IMAGE:$TAG"
+
+  publish:
+    name: Tool
+    needs: gateway
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - run: pip install build hatch
+      - name: The tag must match the version in the code
+        run: test "$TAG" = "v$(hatch version)"
+      - run: cd web && npm ci && npm run build
+      - run: python -m build --wheel
+      - name: The installed tool must contain the interface and the Terraform files
+        run: |
+          pip install dist/*.whl
+          cd / && python -c "
+          from importlib.resources import files
+          tool = files('cato_byte_doorman')
+          assert (tool / 'web' / 'index.html').is_file()
+          assert all((tool / 'terraform' / c / 'network.tf').is_file() for c in ('azure', 'aws', 'gcp'))"
+      - run: sha256sum dist/*.whl | tee SHA256SUMS
+      - run: gh release create "$TAG" dist/*.whl SHA256SUMS --title "Doorman $TAG" --notes "See CHANGELOG.md. Install with \`pipx install ./FILE.whl\`, then run \`doorman\`."
