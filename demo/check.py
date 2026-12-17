@@ -13,17 +13,15 @@ PROVIDER = "http://keycloak.localhost:8081/realms/demo"
 
 
 class BrowserPolicy(DefaultCookiePolicy):
-    """Accept cookies as a browser does: without looking at their version, and with "secure" cookies
-    over HTTP on this computer."""
+    """Browsers ignore the version of a cookie, and accept "secure" ones over HTTP on this computer.
+    Python does not, so remove both when a cookie arrives."""
 
-    def set_ok_version(self, cookie, request):
-        return True
-
-    def return_ok_version(self, cookie, request):
-        return True
+    def set_ok(self, cookie, request):
+        cookie.version, cookie.secure = 0, False
+        return super().set_ok(cookie, request)
 
 
-cookies = CookieJar(BrowserPolicy(secure_protocols=("http", "https")))
+cookies = CookieJar(BrowserPolicy())
 browser = httpx.Client(
     cookies=cookies, follow_redirects=True, headers={"accept": "text/html"}, timeout=30
 )
