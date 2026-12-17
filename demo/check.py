@@ -11,8 +11,19 @@ import httpx
 GATEWAY = "http://localhost:8000"
 PROVIDER = "http://keycloak.localhost:8081/realms/demo"
 
-# As in a browser, "secure" cookies also work over HTTP on this computer.
-cookies = CookieJar(DefaultCookiePolicy(secure_protocols=("http", "https")))
+
+class BrowserPolicy(DefaultCookiePolicy):
+    """Accept cookies as a browser does: without looking at their version, and with "secure" cookies
+    over HTTP on this computer."""
+
+    def set_ok_version(self, cookie, request):
+        return True
+
+    def return_ok_version(self, cookie, request):
+        return True
+
+
+cookies = CookieJar(BrowserPolicy(secure_protocols=("http", "https")))
 browser = httpx.Client(
     cookies=cookies, follow_redirects=True, headers={"accept": "text/html"}, timeout=30
 )
